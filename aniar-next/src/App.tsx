@@ -1,96 +1,24 @@
 import { useState } from 'react'
-import {
-  LayoutDashboard, Package, ShoppingCart, Wallet, ChartNoAxesCombined,
-  FileText, Settings, Search, Bell, Plus, ArrowUpRight, ArrowDownRight,
-  Coffee, ChevronDown, CalendarDays, Menu, X, CircleHelp, Receipt,
-} from 'lucide-react'
+import { LayoutDashboard, Package, ShoppingCart, Wallet, ChartNoAxesCombined, FileText, Settings, Coffee, Menu, X, ClipboardList, MonitorSmartphone, UtensilsCrossed, CalendarDays, ArrowUpRight, CircleHelp } from 'lucide-react'
+import Inventory from './Inventory'
+import MenuPage from './Menu'
+import POS from './POS'
+import Orders from './Orders'
+import { readStore, money } from './restaurantData'
 import './App.css'
-
-const navigation = [
-  { title: 'داشبورد', icon: LayoutDashboard },
-  { title: 'انبار و موجودی', icon: Package },
-  { title: 'خریدها', icon: ShoppingCart },
-  { title: 'هزینه‌ها', icon: Wallet },
-  { title: 'گزارش‌ها', icon: ChartNoAxesCombined },
-  { title: 'فاکتورها', icon: FileText },
+import './Restaurant.css'
+const navigation=[
+ {title:'داشبورد',icon:LayoutDashboard},{title:'انبار و موجودی',icon:Package},{title:'صندوق و سفارش حضوری',icon:ShoppingCart},{title:'مرکز سفارش‌ها',icon:ClipboardList},{title:'منوی QR',icon:MonitorSmartphone},{title:'خریدها',icon:ShoppingCart},{title:'هزینه‌ها',icon:Wallet},{title:'گزارش‌ها',icon:ChartNoAxesCombined},{title:'فاکتورها',icon:FileText}
 ]
-
-const transactions = [
-  { title: 'فروش روزانه کافه', category: 'فروش', amount: '+ ۸,۴۵۰,۰۰۰', time: '۱۲:۴۵', type: 'income' },
-  { title: 'خرید قهوه اسپرسو', category: 'خرید مواد اولیه', amount: '− ۱,۲۰۰,۰۰۰', time: '۱۱:۲۰', type: 'expense' },
-  { title: 'هزینه مواد مصرفی', category: 'هزینه جاری', amount: '− ۶۵۰,۰۰۰', time: '۱۰:۱۰', type: 'expense' },
-  { title: 'فروش میز شماره ۴', category: 'فروش', amount: '+ ۲,۳۵۰,۰۰۰', time: '۰۹:۴۰', type: 'income' },
-]
-
-function App() {
-  const [activePage, setActivePage] = useState('داشبورد')
-  const [sidebarOpen, setSidebarOpen] = useState(false)
-
-  const today = new Intl.DateTimeFormat('fa-IR', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  }).format(new Date())
-
-  return (
-    <div className="app-shell" dir="rtl">
-      {sidebarOpen && <div className="sidebar-overlay" onClick={() => setSidebarOpen(false)} />}
-
-      <aside className={`sidebar ${sidebarOpen ? 'sidebar-open' : ''}`}>
-        <div className="brand">
-          <div className="brand-icon"><Coffee size={23} /></div>
-          <div>
-            <h2>انیار</h2>
-            <span>مدیریت هوشمند کافه</span>
-          </div>
-          <button className="mobile-close" onClick={() => setSidebarOpen(false)}><X /></button>
-        </div>
-
-        <div className="sidebar-label">منوی اصلی</div>
-        <nav className="nav-menu">
-          {navigation.map(({ title, icon: Icon }) => (
-            <button
-              key={title}
-              className={`nav-item ${activePage === title ? 'active' : ''}`}
-              onClick={() => { setActivePage(title); setSidebarOpen(false) }}
-            >
-              <Icon size={19} />
-              <span>{title}</span>
-              {title === 'انبار و موجودی' && <span className="nav-badge">۳</span>}
-            </button>
-          ))}
-        </nav>
-
-        <div className="sidebar-label secondary-label">تنظیمات</div>
-        <nav className="nav-menu">
-          <button className={`nav-item ${activePage === 'تنظیمات' ? 'active' : ''}`} onClick={() => setActivePage('تنظیمات')}>
-            <Settings size={19} /><span>تنظیمات</span>
-          </button>
-          <button className="nav-item" onClick={() => setActivePage('راهنما')}>
-            <CircleHelp size={19} /><span>راهنما و پشتیبانی</span>
-          </button>
-        </nav>
-
-        <div className="sidebar-bottom">
-          <div className="upgrade-card">
-            <div className="upgrade-glow" />
-            <span className="upgrade-tag">ANIAR PRO</span>
-            <h3>مدیریت حرفه‌ای‌تر</h3>
-            <p>با امکانات بیشتر، کنترل کامل کسب‌وکارت رو در دست بگیر.</p>
-            <button onClick={() => setActivePage('اشتراک')} className="upgrade-button">مشاهده امکانات <ArrowUpRight size={15} /></button>
-          </div>
-          <div className="profile">
-            <div className="avatar">پ</div>
-            <div className="profile-info"><strong>مدیر کافه</strong><span>مدیر مجموعه</span></div>
-            <button className="icon-button"><ChevronDown size={17} /></button>
-          </div>
-        </div>
-      </aside>
-
-      <main className="main-area">
-        <header className="topbar">
-          <button className="mobile-menu icon-button" onClick={() => setSidebarOpen(true)}><Menu /></button>
-          <div className="breadcrumb"><span>انیار</span><span className="breadcrumb-dot">/</span><strong>{activePage}</strong></div>
-          <div className="topbar-actions">
-            <div className="date-chip"><CalendarDays size={16} /><span>{today}</span></div>
+function Dashboard({go}:{go:(page:string)=>void}){
+ const store=readStore(),today=new Date().toDateString(),orders=store.orders.filter(o=>new Date(o.createdAt).toDateString()===today),sales=orders.filter(o=>o.paid).reduce((s,o)=>s+o.total,0)
+ return <div className="dashboard-content"><div className="welcome-row"><div><div className="eyebrow"><span className="live-dot"/> پنل مدیریت انیار</div><h1>خوش اومدی 👋</h1><p>عملیات روزانه کافه را از یک نقطه مدیریت کن.</p></div><button className="primary-button" onClick={()=>go('صندوق و سفارش حضوری')}><ShoppingCart size={17}/> ثبت سفارش جدید</button></div><div className="stats-grid"><div className="stat-card"><span className="stat-title">سفارش‌های امروز</span><strong className="stat-value">{orders.length.toLocaleString('fa-IR')} <small>سفارش</small></strong></div><div className="stat-card"><span className="stat-title">فروش پرداخت‌شده امروز</span><strong className="stat-value">{money(sales)}</strong></div><div className="stat-card"><span className="stat-title">سفارش‌های فعال</span><strong className="stat-value">{store.orders.filter(o=>!['served','cancelled'].includes(o.status)).length.toLocaleString('fa-IR')}</strong></div><div className="stat-card"><span className="stat-title">محصولات منو</span><strong className="stat-value">{store.products.length.toLocaleString('fa-IR')} <small>محصول</small></strong></div></div><div className="restaurant-shortcuts"><button onClick={()=>go('مرکز سفارش‌ها')}><ClipboardList/><b>مدیریت سفارش‌ها</b><span>مشاهده صف و تغییر وضعیت</span></button><button onClick={()=>go('منوی QR')}><MonitorSmartphone/><b>منوی دیجیتال QR</b><span>مشاهده منوی مشتری</span></button><button onClick={()=>go('انبار و موجودی')}><Package/><b>انبار و موجودی</b><span>مدیریت مواد اولیه</span></button></div><div className="local-note wide-note">اطلاعات سفارش‌گیری در این نسخه آزمایشی روی همین مرورگر ذخیره می‌شود؛ برای همگام‌سازی واقعی بین موبایل مشتری و صندوق، اتصال امن Supabase در مرحله بعد لازم است.</div></div>
+}
+export default function App(){
+ const isPublicMenu=location.pathname.replace(/\/$/,'').endsWith('/menu')||new URLSearchParams(location.search).get('view')==='menu'
+ const [activePage,setActivePage]=useState('داشبورد'),[sidebarOpen,setSidebarOpen]=useState(false)
+ if(isPublicMenu)return <MenuPage/>
+ const today=new Intl.DateTimeFormat('fa-IR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date())
+ const page=()=>{switch(activePage){case 'داشبورد':return <Dashboard go={setActivePage}/>;case 'انبار و موجودی':return <Inventory/>;case 'صندوق و سفارش حضوری':return <POS/>;case 'مرکز سفارش‌ها':return <Orders/>;case 'منوی QR':return <div className="restaurant-page"><div className="restaurant-heading"><div><span className="eyebrow">منوی عمومی مشتری</span><h1>منوی دیجیتال انیار</h1><p>این نشانی را به QR میزها تبدیل کن.</p></div><a className="solid-action link-action" href="/menu" target="_blank" rel="noreferrer">باز کردن منوی مشتری</a></div><div className="qr-url"><code>{location.origin}/menu</code><button onClick={()=>navigator.clipboard?.writeText(location.origin+'/menu')}>کپی نشانی</button></div><p className="local-note">برای شماره‌گذاری میزها می‌توانی به انتهای نشانی ?table=4 اضافه کنی. سفارش‌ها فعلاً فقط در همین مرورگر مشترک‌اند.</p></div>;default:return <div className="placeholder-page"><div className="placeholder-icon"><Settings/></div><h1>{activePage}</h1><p>این بخش در مرحله بعد به جریان اصلی مدیریت کافه متصل می‌شود.</p></div>}}
+ return <div className="app-shell" dir="rtl">{sidebarOpen&&<div className="sidebar-overlay" onClick={()=>setSidebarOpen(false)}/>}<aside className={`sidebar ${sidebarOpen?'sidebar-open':''}`}><div className="brand"><div className="brand-icon"><Coffee size={23}/></div><div><h2>انیار</h2><span>مدیریت هوشمند کافه</span></div><button className="mobile-close" onClick={()=>setSidebarOpen(false)}><X/></button></div><div className="sidebar-label">منوی اصلی</div><nav className="nav-menu">{navigation.map(({title,icon:Icon})=><button key={title} className={`nav-item ${activePage===title?'active':''}`} onClick={()=>{setActivePage(title);setSidebarOpen(false)}}><Icon size={19}/><span>{title}</span></button>)}</nav><div className="sidebar-label secondary-label">تنظیمات</div><nav className="nav-menu"><button className={`nav-item ${activePage==='تنظیمات'?'active':''}`} onClick={()=>setActivePage('تنظیمات')}><Settings size={19}/><span>تنظیمات</span></button><button className="nav-item" onClick={()=>setActivePage('راهنما')}><CircleHelp size={19}/><span>راهنما و پشتیبانی</span></button></nav><div className="sidebar-bottom"><div className="upgrade-card"><span className="upgrade-tag">ANIYAR PRO</span><h3>مدیریت حرفه‌ای‌تر</h3><p>تمام عملیات کافه، یکپارچه و ساده.</p><button className="upgrade-button" onClick={()=>setActivePage('گزارش‌ها')}>مشاهده امکانات <ArrowUpRight size={15}/></button></div><div className="profile"><div className="avatar">پ</div><div className="profile-info"><strong>مدیر کافه</strong><span>مدیر مجموعه</span></div></div></div></aside><main className="main-area"><header className="topbar"><button className="mobile-menu icon-button" onClick={()=>setSidebarOpen(true)}><Menu/></button><div className="breadcrumb"><span>انیار</span><span className="breadcrumb-dot">/</span><strong>{activePage}</strong></div><div className="topbar-actions"><div className="date-chip"><CalendarDays size={16}/><span>{today}</span></div></div></header>{page()}</main></div>
+}
