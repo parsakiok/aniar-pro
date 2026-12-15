@@ -55,3 +55,11 @@
 .menu-detail-copy strong{display:block;margin-top:18px;color:#9ce0b1;font-size:17px}
 @keyframes menu-sheet-in{from{transform:translateY(35px);opacity:.7}to{transform:translateY(0);opacity:1}}
 @media(min-width:700px){.menu-detail-backdrop{align-items:center;padding:24px}.menu-detail-sheet{border-bottom:1px solid #35483a;border-radius:20px}.menu-detail-image{height:320px}}
+
+
+/* Stable image dimensions and graceful fallback for customer menu */
+.menu-product-image{display:block;width:100%;height:175px;object-fit:cover;background:#202c23}
+.menu-product-image.menu-product-placeholder{display:grid;place-items:center;color:#82c997}
+.menu-detail-image.menu-product-placeholder{display:grid;place-items:center;color:#82c997}
+.menu-product-button:focus-visible,.menu-detail-close:focus-visible{outline:2px solid #8bd6a3;outline-offset:3px}
+.menu-detail-copy{padding-bottom:max(30px,env(safe-area-inset-bottom))}
