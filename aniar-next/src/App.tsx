@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { LayoutDashboard, Package, ShoppingCart, Wallet, ChartNoAxesCombined, FileText, Settings, Coffee, Menu, X, ClipboardList, MonitorSmartphone, UtensilsCrossed, CalendarDays, ArrowUpRight, CircleHelp } from 'lucide-react'
+import { LayoutDashboard, Package, ShoppingCart, Wallet, ChartNoAxesCombined, FileText, Settings, Coffee, Menu, X, ClipboardList, MonitorSmartphone, CalendarDays, ArrowUpRight, CircleHelp } from 'lucide-react'
 import Inventory from './Inventory'
 import MenuPage from './Menu'
 import POS from './POS'
