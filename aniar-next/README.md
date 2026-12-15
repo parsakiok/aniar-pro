@@ -1,75 +1,25 @@
-# React + TypeScript + Vite
+# Aniyar — Restaurant workflows
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+این نسخه شامل هسته اولیه سفارش‌گیری رستوران/کافه است و داشبورد و صفحه انبار موجود را نگه می‌دارد.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+## اجرا
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## مسیرهای فعلی
+- داشبورد: خلاصه سفارش‌های امروز و میانبرهای عملیات
+- انبار و موجودی: صفحه فعلی انبار
+- صندوق و سفارش حضوری: انتخاب سریع محصولات بدون عکس و ثبت سفارش
+- مرکز سفارش‌ها: صف یکپارچه سفارش‌های ثبت‌شده از QR و کارکنان، تغییر وضعیت و ثبت پرداخت
+- منوی QR: منوی عمومی با تصویر، توضیحات، دسته‌بندی، سبد خرید و ثبت سفارش
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## وضعیت داده‌ها — مهم
+در این مرحله سفارش‌ها و محصولات نمونه در `localStorage` مرورگر ذخیره می‌شوند. بنابراین فقط در همان مرورگر و همان دستگاه در دسترس‌اند؛ ثبت سفارش از گوشی مشتری به صندوق کافه روی دستگاه دیگر هنوز همگام نمی‌شود. برای انتشار واقعی QR باید لایه داده امن Supabase، اعتبارسنجی سمت سرور، مدیریت میزها و سیاست‌های دسترسی عمومی/کارکنان اضافه و پیکربندی شود. هیچ کلید محرمانه‌ای نباید در کد سمت مرورگر قرار بگیرد.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## منوی عمومی
+در توسعه محلی با `/?view=menu` باز می‌شود. برای هر میز می‌توان پارامتر `table` را اضافه کرد؛ مثلاً `/?view=menu&table=4`.
 
-```
+## وضعیت
+این شاخه یک مرحله توسعه‌ای است؛ قبل از انتشار عمومی باید build، lint، تست جریان سفارش و اتصال backend اجرا و بررسی شود.
