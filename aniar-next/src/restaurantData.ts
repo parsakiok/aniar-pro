@@ -14,12 +14,12 @@ const starterProducts: MenuProduct[] = [
 type Store = { products: MenuProduct[]; orders: CafeOrder[] }
 const defaults: Store = { products: starterProducts, orders: [] }
 export function readStore(): Store {
- try { const raw = localStorage.getItem(KEY); if (!raw) return defaults; const parsed = JSON.parse(raw) as Store; return {products:Array.isArray(parsed.products)?parsed.products:starterProducts,orders:Array.isArray(parsed.orders)?parsed.orders:[]} } catch { return defaults }
+ try { const raw = localStorage.getItem(KEY); if (!raw) return defaults; const parsed = JSON.parse(raw) as Store; return {products:Array.isArray(parsed.products)?parsed.products:starterProducts,orders:Array.isArray(parsed.orders)?parsed.orders.map((o:CafeOrder)=>({...o,paid:o.paid===true})):[]} } catch { return defaults }
 }
 export function writeStore(store: Store) { localStorage.setItem(KEY, JSON.stringify(store)); window.dispatchEvent(new CustomEvent('aniyar-store-updated')) }
 export function money(value:number) { return new Intl.NumberFormat('fa-IR').format(value) + ' تومان' }
-export function createOrder(items:OrderItem[], source:'qr'|'staff', table:string, customer='مشتری'): CafeOrder {
+export function createOrder(items:OrderItem[], source:'qr'|'staff', table:string, customer='مشتری', paid=false): CafeOrder {
  const id = `ord-${Date.now()}-${Math.random().toString(36).slice(2,6)}`
- const order:CafeOrder={id,code:String(Math.floor(1000+Math.random()*9000)),source,table,customer,items,total:items.reduce((s,x)=>s+x.price*x.quantity,0),status:'new',createdAt:new Date().toISOString(),paid:false}
+ const order:CafeOrder={id,code:String(Math.floor(1000+Math.random()*9000)),source,table,customer,items,total:items.reduce((s,x)=>s+x.price*x.quantity,0),status:'new',createdAt:new Date().toISOString(),paid}
  const store=readStore(); writeStore({...store,orders:[order,...store.orders]}); return order
 }
