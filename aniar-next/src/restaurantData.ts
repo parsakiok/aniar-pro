@@ -14,7 +14,7 @@ const starterProducts: MenuProduct[] = [
 type Store = { products: MenuProduct[]; orders: CafeOrder[] }
 const defaults: Store = { products: starterProducts, orders: [] }
 export function readStore(): Store {
- try { const raw = localStorage.getItem(KEY); if (!raw) return defaults; const parsed = JSON.parse(raw) as Store; return {products:Array.isArray(parsed.products)&&parsed.products.length?parsed.products:starterProducts,orders:Array.isArray(parsed.orders)?parsed.orders:[]} } catch { return defaults }
+ try { const raw = localStorage.getItem(KEY); if (!raw) return defaults; const parsed = JSON.parse(raw) as Store; return {products:Array.isArray(parsed.products)?parsed.products:starterProducts,orders:Array.isArray(parsed.orders)?parsed.orders:[]} } catch { return defaults }
 }
 export function writeStore(store: Store) { localStorage.setItem(KEY, JSON.stringify(store)); window.dispatchEvent(new CustomEvent('aniyar-store-updated')) }
 export function money(value:number) { return new Intl.NumberFormat('fa-IR').format(value) + ' تومان' }
