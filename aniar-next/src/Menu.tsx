@@ -1,7 +1,14 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { X, Coffee, ImageOff } from 'lucide-react'
 import { money, readStore, type MenuProduct } from './restaurantData'
 import './Restaurant.css'
+
+function ProductImage({ product, detail = false }: { product: MenuProduct; detail?: boolean }) {
+ const [failed, setFailed] = useState(!product.image)
+ const className = detail ? 'menu-detail-image' : 'menu-product-image'
+ if (failed) return <div className={`${className} menu-product-placeholder`} aria-label={`تصویر ${product.name} موجود نیست`}><ImageOff/></div>
+ return <img className={className} src={product.image} alt={product.name} onError={() => setFailed(true)}/>
+}
 
 export default function MenuPage() {
  const [products] = useState<MenuProduct[]>(readStore().products)
@@ -12,6 +19,15 @@ export default function MenuPage() {
   () => products.filter(p => p.available && (category === 'همه' || p.category === category)),
   [products, category]
  )
+
+ useEffect(() => {
+  if (!selected) return
+  const closeOnEscape = (event: KeyboardEvent) => {
+   if (event.key === 'Escape') setSelected(null)
+  }
+  window.addEventListener('keydown', closeOnEscape)
+  return () => window.removeEventListener('keydown', closeOnEscape)
+ }, [selected])
 
  return <main className="public-menu">
   <header className="menu-hero">
@@ -26,7 +42,7 @@ export default function MenuPage() {
    </div>
    <div className="menu-grid">
     {visible.map(p => <button className="menu-product menu-product-button" key={p.id} onClick={() => setSelected(p)} aria-label={`مشاهده جزئیات ${p.name}`}>
-     {p.image ? <img src={p.image} alt={p.name} onError={e => { e.currentTarget.style.display = 'none' }}/> : <div className="menu-product-placeholder"><ImageOff/></div>}
+     <ProductImage product={p}/>
      <div className="menu-product-info">
       <small>{p.category}</small><h3>{p.name}</h3><p>{p.description}</p>
       <div className="menu-product-bottom"><b>{money(p.price)}</b><span className="menu-detail-hint">مشاهده جزئیات</span></div>
@@ -38,7 +54,7 @@ export default function MenuPage() {
   {selected && <div className="menu-detail-backdrop" onClick={() => setSelected(null)}>
    <section className="menu-detail-sheet" role="dialog" aria-modal="true" aria-label={selected.name} onClick={e => e.stopPropagation()}>
     <button className="menu-detail-close" onClick={() => setSelected(null)} aria-label="بستن"><X/></button>
-    {selected.image ? <img className="menu-detail-image" src={selected.image} alt={selected.name} onError={e => { e.currentTarget.style.display = 'none' }}/> : <div className="menu-detail-image menu-product-placeholder"><ImageOff/></div>}
+    <ProductImage product={selected} detail/>
     <div className="menu-detail-copy"><small>{selected.category}</small><h2>{selected.name}</h2><p>{selected.description || 'برای این محصول توضیحی ثبت نشده است.'}</p><strong>{money(selected.price)}</strong></div>
    </section>
   </div>}
