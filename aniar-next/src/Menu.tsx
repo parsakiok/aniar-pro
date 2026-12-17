@@ -34,7 +34,7 @@ export default function MenuPage() {
  return <main className="public-menu">
   <header className="menu-hero">
    <button className="menu-theme-toggle" onClick={() => setTheme(current => current === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? 'فعال‌کردن تم روشن' : 'فعال‌کردن تم تیره'} title={theme === 'dark' ? 'تم روشن' : 'تم تیره'}>{theme === 'dark' ? <Sun size={18}/> : <Moon size={18}/>}<span>{theme === 'dark' ? 'روشن' : 'تیره'}</span></button>
-   <div className="menu-brand"><Coffee/><span>ANIYAR</span></div>
+   <div className="menu-brand"><img src="/aniyar-logo-green.webp" alt="لوگوی انیار"/></div>
    <p>طعم لحظه‌های خوب</p>
    <h1>منوی کافه انیار</h1>
    <span>تازه، خوش‌طعم، برای حال خوب شما</span>
