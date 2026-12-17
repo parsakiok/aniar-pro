@@ -13,12 +13,34 @@ const starterProducts: MenuProduct[] = [
  {id:'cake',name:'چیزکیک',description:'چیزکیک روز با بافت لطیف',category:'دسر',price:145000,image:'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=900',available:true},
  {id:'cookie',name:'کوکی شکلاتی',description:'کوکی تازه با تکه‌های شکلات',category:'دسر',price:75000,image:'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=900',available:true},
 ]
-type Store = { products: MenuProduct[]; orders: CafeOrder[]; purchases: PurchaseRecord[] }
-const defaults: Store = { products: starterProducts, orders: [], purchases: [] }
+
+export type InventoryItem = { id:string; name:string; category:string; quantity:number; unit:string; price:number; min:number }
+const starterInventory:InventoryItem[]=[
+ {id:'inv-espresso',name:'قهوه اسپرسو',category:'قهوه',quantity:4.5,unit:'کیلوگرم',price:850000,min:2},
+ {id:'inv-milk',name:'شیر پرچرب',category:'لبنیات',quantity:12,unit:'لیتر',price:85000,min:5},
+ {id:'inv-sugar',name:'شکر',category:'مواد اولیه',quantity:3,unit:'کیلوگرم',price:65000,min:2},
+ {id:'inv-caramel',name:'سیروپ کارامل',category:'سیروپ',quantity:2,unit:'عدد',price:220000,min:3},
+ {id:'inv-cup',name:'لیوان بیرون‌بر',category:'ملزومات',quantity:150,unit:'عدد',price:2500,min:50},
+ {id:'inv-cream',name:'خامه',category:'لبنیات',quantity:1.5,unit:'لیتر',price:180000,min:1},
+]
+
+type Store = { products: MenuProduct[]; orders: CafeOrder[]; purchases: PurchaseRecord[]; inventory: InventoryItem[] }
+const defaults: Store = { products: starterProducts, orders: [], purchases: [], inventory: starterInventory }
 export function readStore(): Store {
- try { const raw = localStorage.getItem(KEY); if (!raw) return defaults; const parsed = JSON.parse(raw) as Store; return {products:Array.isArray(parsed.products)?parsed.products:starterProducts,orders:Array.isArray(parsed.orders)?parsed.orders.map((o:CafeOrder)=>({...o,paid:o.paid===true})):[],purchases:Array.isArray(parsed.purchases)?parsed.purchases:[]} } catch { return defaults }
+ try { const raw = localStorage.getItem(KEY); if (!raw) return defaults; const parsed = JSON.parse(raw) as Store; return {products:Array.isArray(parsed.products)?parsed.products:starterProducts,orders:Array.isArray(parsed.orders)?parsed.orders.map((o:CafeOrder)=>({...o,paid:o.paid===true})):[],purchases:Array.isArray(parsed.purchases)?parsed.purchases:[],inventory:Array.isArray(parsed.inventory)?parsed.inventory:starterInventory} } catch { return defaults }
 }
 export function writeStore(store: Store) { localStorage.setItem(KEY, JSON.stringify(store)); window.dispatchEvent(new CustomEvent('aniyar-store-updated')) }
+export function purchaseStockDelta(p:PurchaseRecord, direction:1|-1) {
+ const store=readStore(), name=p.productName.trim().toLocaleLowerCase('fa')
+ const item=store.inventory.find(i=>i.name.trim().toLocaleLowerCase('fa')===name)
+ if(!item)return
+ let amount=p.quantity, unit=p.unit
+ if(unit==='گرم'&&item.unit==='کیلوگرم')amount/=1000
+ else if(unit==='کیلوگرم'&&item.unit==='گرم')amount*=1000
+ else if(unit!==item.unit)return
+ const next=store.inventory.map(i=>i.id===item.id?{...i,quantity:Math.max(0,i.quantity+direction*amount),price:unit==='گرم'&&item.unit==='کیلوگرم'?p.unitPrice*1000:unit==='کیلوگرم'&&item.unit==='گرم'?p.unitPrice/1000:p.unitPrice}:i)
+ writeStore({...store,inventory:next})
+}
 export function money(value:number) { return new Intl.NumberFormat('fa-IR').format(value) + ' تومان' }
 export function createOrder(items:OrderItem[], source:'qr'|'staff', table:string, customer='مشتری', paid=false): CafeOrder {
  if (source !== 'staff') throw new Error('ثبت سفارش فقط از طریق صندوق کارکنان مجاز است.')
