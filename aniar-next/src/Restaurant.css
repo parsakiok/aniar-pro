@@ -207,3 +207,44 @@ html[data-theme="light"] .purchase-form-title b,html[data-theme="light"] .settin
 html[data-theme="light"] .purchase-fields input,html[data-theme="light"] .purchase-fields select,html[data-theme="light"] .purchase-discount input,html[data-theme="light"] .purchase-discount select,html[data-theme="light"] .invoice-filter input,html[data-theme="light"] .staff-add-form input,html[data-theme="light"] .staff-add-form select{background:#f5f8f5;color:#233328;border-color:#cbd8ce}
 html[data-theme="light"] .purchase-unit-choice button,html[data-theme="light"] .theme-options button,html[data-theme="light"] .order-dark-button,html[data-theme="light"] .order-muted-button{background:#e8eee9;color:#29392e;border-color:#c6d3c8}
 html[data-theme="light"] .order-items div,html[data-theme="light"] .order-meta,html[data-theme="light"] .purchase-record small,html[data-theme="light"] .invoice-line small{color:#65756a}
+
+
+/* Consistent light theme for restaurant pages */
+html[data-theme="light"], html[data-theme="light"] body { background:#f3f5f2; color:#1d2921; }
+html[data-theme="light"] .app-shell, html[data-theme="light"] .main-area { background:#f3f5f2; }
+.app-shell[data-theme="light"] .restaurant-page { color:#1d2921; }
+.app-shell[data-theme="light"] .restaurant-heading p,
+.app-shell[data-theme="light"] .restaurant-page p { color:#69776d; }
+.app-shell[data-theme="light"] .local-note { background:#edf6ef; border-color:#d5e7d8; color:#496653; }
+.app-shell[data-theme="light"] .restaurant-shortcuts button,
+.app-shell[data-theme="light"] .pos-products,
+.app-shell[data-theme="light"] .pos-ticket,
+.app-shell[data-theme="light"] .order-summary>div,
+.app-shell[data-theme="light"] .order-card,
+.app-shell[data-theme="light"] .product-editor,
+.app-shell[data-theme="light"] .managed-product { background:#fff; border-color:#d9e1da; color:#1d2921; }
+.app-shell[data-theme="light"] .restaurant-shortcuts span,
+.app-shell[data-theme="light"] .order-meta,
+.app-shell[data-theme="light"] .order-items div,
+.app-shell[data-theme="light"] .order-card-bottom small { color:#69776d; }
+.app-shell[data-theme="light"] .order-items { border-color:#e3e9e3; }
+.app-shell[data-theme="light"] .menu-categories button,
+.app-shell[data-theme="light"] .subtle-action { background:#edf3ee; border-color:#d4dfd6; color:#425449; }
+.app-shell[data-theme="light"] .pos-search,
+.app-shell[data-theme="light"] .pos-search input,
+.app-shell[data-theme="light"] .pos-ticket input,
+.app-shell[data-theme="light"] .menu-cart input,
+.app-shell[data-theme="light"] .editor-fields input:not([type=checkbox]),
+.app-shell[data-theme="light"] .editor-fields textarea,
+.app-shell[data-theme="light"] .order-editor input,
+.app-shell[data-theme="light"] .order-editor select { background:#f7f9f7; border-color:#d9e1da; color:#1d2921; }
+.app-shell[data-theme="light"] .pos-item { background:#f4f8f4; border-color:#dce6dd; color:#24352a; }
+.app-shell[data-theme="light"] .pos-item small,
+.app-shell[data-theme="light"] .pos-ticket label,
+.app-shell[data-theme="light"] .editor-fields label { color:#69776d; }
+.app-shell[data-theme="light"] .order-card { box-shadow:0 2px 8px rgba(20,40,25,.035); }
+.app-shell[data-theme="light"] .order-editor { background:#f6f9f6; border-color:#d9e1da; }
+.app-shell[data-theme="light"] .qr-url { background:#fff; border-color:#d9e1da; }
+.app-shell[data-theme="light"] .qr-url code { color:#197447; }
+.app-shell[data-theme="light"] .empty-orders { color:#69776d; }
+@media (min-width:701px) { .app-shell[data-theme="light"] { min-height:100vh; background:#f3f5f2; } .app-shell[data-theme="light"] .main-area { min-height:100vh; } }
