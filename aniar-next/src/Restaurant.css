@@ -277,3 +277,22 @@ html[data-menu-theme="light"] .empty-orders { color:#68796c; }
 
 .menu-brand{min-height:84px;display:flex;align-items:center;justify-content:center}
 .menu-brand img{display:block;width:min(240px,65vw);height:84px;object-fit:contain}
+
+
+/* Customer menu social footer */
+.menu-social-footer{max-width:1100px;margin:12px auto 0;padding:30px 18px 34px;text-align:center;border-top:1px solid #29392e}
+.menu-social-footer>p{margin:0 0 18px;color:#aab8ad;font-size:13px}
+.menu-social-links{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.menu-social-links a{display:flex;align-items:center;gap:9px;min-width:132px;padding:10px 15px;border:1px solid #34483a;border-radius:12px;background:#141d17;color:#dce9df;text-decoration:none;font-size:12px;transition:transform .18s,border-color .18s,background .18s}
+.menu-social-links a:hover{transform:translateY(-2px);border-color:#5b9669;background:#1a2a1e}
+.menu-social-icon{width:34px;height:34px;display:grid;place-items:center;flex:0 0 34px;border-radius:10px;color:#fff;font-size:20px;font-weight:800;line-height:1}
+.menu-social-icon.instagram{background:linear-gradient(135deg,#7b39b6,#e34f75,#f0a24b)}
+.menu-social-icon.eitaa{background:#e87832;font-family:Arial,sans-serif}
+.menu-social-icon.bale{background:#2785c7;font-family:Arial,sans-serif}
+.menu-social-footer>small{display:block;margin-top:22px;color:#78877c;font-size:10px}
+html[data-menu-theme="light"] .menu-social-footer{border-top-color:#dce5dc}
+html[data-menu-theme="light"] .menu-social-footer>p{color:#68796c}
+html[data-menu-theme="light"] .menu-social-links a{background:#fff;border-color:#dce5dc;color:#26382b}
+html[data-menu-theme="light"] .menu-social-links a:hover{background:#f3f8f3;border-color:#a9cdb0}
+html[data-menu-theme="light"] .menu-social-footer>small{color:#819085}
+@media(max-width:600px){.menu-social-footer{padding:24px 14px 30px}.menu-social-links{gap:9px}.menu-social-links a{min-width:calc(50% - 6px);justify-content:flex-start;padding:9px 10px}.menu-social-links a:last-child{min-width:calc(50% - 6px)}}
