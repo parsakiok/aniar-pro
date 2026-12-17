@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { X, Coffee, ImageOff, Sun, Moon } from 'lucide-react'
+import { X, Coffee, ImageOff, Sun, Moon, Instagram } from 'lucide-react'
 import { money, readStore, type MenuProduct } from './restaurantData'
 import './Restaurant.css'
 
