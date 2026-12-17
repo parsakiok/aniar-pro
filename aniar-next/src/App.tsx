@@ -26,7 +26,6 @@ export default function App(){
  const isPublicMenu=location.pathname.replace(/\/$/,'').endsWith('/menu')||new URLSearchParams(location.search).get('view')==='menu'
  const [activePage,setActivePage]=useState('داشبورد'),[sidebarOpen,setSidebarOpen]=useState(false),[theme,setTheme]=useState<'dark'|'light'>(()=>(localStorage.getItem('aniyar.theme') as 'dark'|'light')||'dark')
  useEffect(()=>{window.scrollTo({top:0,left:0,behavior:'instant'});document.querySelector('.main-area')?.scrollTo({top:0,left:0,behavior:'instant'});document.querySelector('.sidebar')?.scrollTo({top:0,left:0,behavior:'instant'})},[activePage])
- useEffect(()=>{const refresh=()=>setLogo(localStorage.getItem('aniyar.logo')||'');window.addEventListener('aniyar-logo-updated',refresh);return()=>window.removeEventListener('aniyar-logo-updated',refresh)},[])
  useEffect(()=>{localStorage.setItem('aniyar.theme',theme);document.documentElement.dataset.theme=theme},[theme])
  if(isPublicMenu)return <MenuPage/>
  const menuUrl=location.origin+location.pathname+'?view=menu'
