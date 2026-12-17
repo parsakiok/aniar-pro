@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { ChartNoAxesCombined, TrendingUp } from 'lucide-react'
 import { money, readStore } from './restaurantData'
 import './Restaurant.css'
@@ -7,7 +7,7 @@ export default function Reports(){
  const orders=store.orders.filter(o=>o.paid&&o.status!=='cancelled'&&(period==='all'||o.createdAt.startsWith(month)))
  const purchases=store.purchases.filter(p=>period==='all'||p.date.startsWith(month))
  const sales=orders.reduce((s,o)=>s+o.total,0),buy=purchases.reduce((s,p)=>s+p.paidTotal,0)
- const best=useMemo(()=>{const map=new Map<string,number>();orders.forEach(o=>o.items.forEach(i=>map.set(i.name,(map.get(i.name)||0)+i.quantity)));return [...map.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5)},[store.orders,period])
+ const productTotals=new Map<string,number>();orders.forEach(o=>o.items.forEach(i=>productTotals.set(i.name,(productTotals.get(i.name)||0)+i.quantity)));const best=[...productTotals.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5)
  const days=Array.from({length:period==='month'?new Date(now.getFullYear(),now.getMonth()+1,0).getDate():12},(_,i)=>{const date=period==='month'?new Date(now.getFullYear(),now.getMonth(),i+1):new Date(now.getFullYear(),now.getMonth()-11+i,1);const key=period==='month'?date.toISOString().slice(0,10):date.toISOString().slice(0,7);return {label:period==='month'?String(i+1):date.toLocaleDateString('fa-IR',{month:'short'}),sales:orders.filter(o=>o.createdAt.slice(0,10)===key||period==='all'&&o.createdAt.startsWith(key)).reduce((s,o)=>s+o.total,0),purchase:purchases.filter(p=>period==='month'?p.date===key:p.date.startsWith(key)).reduce((s,p)=>s+p.paidTotal,0)}})
  const max=Math.max(1,...days.flatMap(d=>[d.sales,d.purchase]))
  return <div className="restaurant-page"><div className="restaurant-heading"><div><span className="eyebrow">تحلیل عملکرد کافه</span><h1>گزارش‌ها</h1><p>فروش، خرید و کالاهای پرفروش</p></div><ChartNoAxesCombined size={28}/></div>
