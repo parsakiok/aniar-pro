@@ -1,31 +1,16 @@
-import { useState } from 'react'
-import { Plus, Search, Pencil, Trash2, AlertTriangle, Boxes } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { readStore, writeStore, type InventoryItem } from './restaurantData'
+import { Plus, Search, Pencil, Trash2, AlertTriangle } from 'lucide-react'
 
-type Item = {
-  id: number
-  name: string
-  category: string
-  quantity: number
-  unit: string
-  price: number
-  min: number
-}
-
-const initialItems: Item[] = [
-  { id: 1, name: 'قهوه اسپرسو', category: 'قهوه', quantity: 4.5, unit: 'کیلوگرم', price: 850000, min: 2 },
-  { id: 2, name: 'شیر پرچرب', category: 'لبنیات', quantity: 12, unit: 'لیتر', price: 85000, min: 5 },
-  { id: 3, name: 'شکر', category: 'مواد اولیه', quantity: 3, unit: 'کیلوگرم', price: 65000, min: 2 },
-  { id: 4, name: 'سیروپ کارامل', category: 'سیروپ', quantity: 2, unit: 'عدد', price: 220000, min: 3 },
-  { id: 5, name: 'لیوان بیرون‌بر', category: 'ملزومات', quantity: 150, unit: 'عدد', price: 2500, min: 50 },
-  { id: 6, name: 'خامه', category: 'لبنیات', quantity: 1.5, unit: 'لیتر', price: 180000, min: 1 },
-]
+type Item = InventoryItem
 
 const money = (value: number) => new Intl.NumberFormat('fa-IR').format(value)
 const quantityFormat = (value: number) =>
   new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 2 }).format(value)
 
 export default function Inventory() {
-  const [items, setItems] = useState<Item[]>(initialItems)
+  const [items, setItems] = useState<Item[]>(readStore().inventory)
+  useEffect(() => { const refresh=()=>setItems(readStore().inventory); window.addEventListener('aniyar-store-updated',refresh); window.addEventListener('storage',refresh); return()=>{window.removeEventListener('aniyar-store-updated',refresh);window.removeEventListener('storage',refresh)} }, [])
   const [search, setSearch] = useState('')
   const [modal, setModal] = useState(false)
   const [editing, setEditing] = useState<Item | null>(null)
@@ -76,7 +61,7 @@ export default function Inventory() {
     e.preventDefault()
 
     const item: Item = {
-      id: editing?.id ?? Date.now(),
+      id: editing?.id ?? `inv-${Date.now()}`,
       name: form.name.trim(),
       category: form.category.trim() || 'مواد اولیه',
       quantity: Number(form.quantity),
@@ -86,17 +71,17 @@ export default function Inventory() {
     }
 
     if (editing) {
-      setItems(prev => prev.map(x => x.id === editing.id ? item : x))
+      { const store=readStore(); const next=store.inventory.map(x=>x.id===editing.id?item:x); writeStore({...store,inventory:next}); setItems(next) }
     } else {
-      setItems(prev => [...prev, item])
+      { const store=readStore(); const next=[...store.inventory,item]; writeStore({...store,inventory:next}); setItems(next) }
     }
 
     setModal(false)
   }
 
-  const remove = (id: number) => {
+  const remove = (id: string) => {
     if (confirm('آیا از حذف این کالا مطمئن هستید؟')) {
-      setItems(prev => prev.filter(item => item.id !== id))
+      { const store=readStore(); const next=store.inventory.filter(item=>item.id!==id); writeStore({...store,inventory:next}); setItems(next) }
     }
   }
 

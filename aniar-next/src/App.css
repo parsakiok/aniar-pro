@@ -1381,3 +1381,69 @@ button {
     width: auto;
   }
 }
+
+/* Theme switch + grouped navigation */
+.nav-group + .nav-group { margin-top: 15px; }
+.nav-group .sidebar-label { margin: 12px 0 9px; }
+.theme-toggle { width: auto; min-width: 76px; padding: 0 11px; gap: 7px; font-family: inherit; font-size: 12px; }
+.theme-toggle span { white-space: nowrap; }
+.app-shell[data-theme="light"] {
+  --bg: #f3f5f2;
+  --surface: #ffffff;
+  --surface-2: #edf1ed;
+  --surface-3: #e4ebe5;
+  --border: #d9e1da;
+  --text: #1d2921;
+  --muted: #69776d;
+  --green: #198653;
+  --green-dark: #dcefe3;
+  color: var(--text);
+  background: #f3f5f2;
+}
+.app-shell[data-theme="light"] .sidebar { background: #ffffff; border-left-color: var(--border); }
+.app-shell[data-theme="light"] .brand-icon { background: #e8f4eb; border-color: #cce5d3; color: #198653; }
+.app-shell[data-theme="light"] .nav-item { color: #536258; }
+.app-shell[data-theme="light"] .nav-item svg { color: #718077; }
+.app-shell[data-theme="light"] .nav-item:hover { background: #f0f5f1; color: #1d2921; }
+.app-shell[data-theme="light"] .nav-item.active { color: #155b38; background: #e6f3e9; border-color: #c8e4d0; }
+.app-shell[data-theme="light"] .nav-item.active svg { color: #198653; }
+.app-shell[data-theme="light"] .sidebar-label { color: #849188; }
+.app-shell[data-theme="light"] .upgrade-card { background: linear-gradient(145deg,#edf7ef,#e4f0e6); border-color: #d2e6d6; }
+.app-shell[data-theme="light"] .upgrade-card p { color: #637368; }
+.app-shell[data-theme="light"] .upgrade-button { background: #d4ead9; color: #175c38; }
+.app-shell[data-theme="light"] .profile { border-top-color: var(--border); }
+.app-shell[data-theme="light"] .avatar { background: #e0f0e4; color: #197447; }
+.app-shell[data-theme="light"] .topbar { border-bottom-color: var(--border); }
+.app-shell[data-theme="light"] .date-chip,
+.app-shell[data-theme="light"] .icon-button { background: #fff; border-color: var(--border); color: #536258; }
+.app-shell[data-theme="light"] .stat-card,
+.app-shell[data-theme="light"] .panel { background: #fff; border-color: var(--border); }
+.app-shell[data-theme="light"] .table-header { background: #f1f5f1; color: #69776d; }
+.app-shell[data-theme="light"] .table-row { border-bottom-color: #e7ece7; }
+.app-shell[data-theme="light"] .transaction-icon.income { background: #e6f3e9; }
+.app-shell[data-theme="light"] .transaction-icon.expense { background: #fbf0e3; }
+.app-shell[data-theme="light"] .progress-bar { background: #e5ebe6; }
+.app-shell[data-theme="light"] .placeholder-icon { background: #e6f3e9; }
+.app-shell[data-theme="light"] .inventory-page { color: #1d2921; }
+.app-shell[data-theme="light"] .inventory-stat,
+.app-shell[data-theme="light"] .inventory-table-card { background: #fff; border-color: #d9e1da; }
+.app-shell[data-theme="light"] .inventory-stat span,
+.app-shell[data-theme="light"] .inventory-header p { color: #69776d; }
+.app-shell[data-theme="light"] .inventory-table th { background: #f1f5f1; color: #69776d; }
+.app-shell[data-theme="light"] .inventory-table td { color: #26342b; border-top-color: #e4eae4; }
+.app-shell[data-theme="light"] .inventory-table tbody tr:hover { background: #f6f9f6; }
+.app-shell[data-theme="light"] .inventory-search { background: #f7f9f7; border-color: #d9e1da; }
+.app-shell[data-theme="light"] .inventory-search input { color: #1d2921; }
+.app-shell[data-theme="light"] .inventory-actions button { background: #f0f4f0; border-color: #d9e1da; color: #536258; }
+.app-shell[data-theme="light"] .inventory-modal { background: #fff; border-color: #d9e1da; color: #1d2921; }
+.app-shell[data-theme="light"] .inventory-modal input,
+.app-shell[data-theme="light"] .inventory-modal select { background: #f7f9f7; border-color: #d9e1da; color: #1d2921; }
+.app-shell[data-theme="light"] .inventory-modal label { color: #536258; }
+.app-shell[data-theme="light"] .qr-url { background: #fff; border-color: var(--border); }
+.app-shell[data-theme="light"] .local-note { color: #69776d; }
+@media (max-width: 700px) { .theme-toggle { min-width: 38px; padding: 0 9px; } .theme-toggle span { display: none; } }
+
+
+.brand-logo{width:62px;height:54px;display:flex;align-items:center;justify-content:center;flex:0 0 62px;overflow:hidden}
+.brand-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.app-shell[data-theme="light"] .brand-logo img{filter:none}
