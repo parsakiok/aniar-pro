@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { readStore, writeStore, type InventoryItem } from './restaurantData'
-import { Plus, Search, Pencil, Trash2, AlertTriangle, Boxes } from 'lucide-react'
+import { Plus, Search, Pencil, Trash2, AlertTriangle } from 'lucide-react'
 
 type Item = InventoryItem
 
@@ -61,7 +61,7 @@ export default function Inventory() {
     e.preventDefault()
 
     const item: Item = {
-      id: editing?.id ?? Date.now(),
+      id: editing?.id ?? `inv-${Date.now()}`,
       name: form.name.trim(),
       category: form.category.trim() || 'مواد اولیه',
       quantity: Number(form.quantity),
@@ -79,7 +79,7 @@ export default function Inventory() {
     setModal(false)
   }
 
-  const remove = (id: number) => {
+  const remove = (id: string) => {
     if (confirm('آیا از حذف این کالا مطمئن هستید؟')) {
       { const store=readStore(); const next=store.inventory.filter(item=>item.id!==id); writeStore({...store,inventory:next}); setItems(next) }
     }
