@@ -33,7 +33,10 @@ export function writeStore(store: Store) { localStorage.setItem(KEY, JSON.string
 export function purchaseStockDelta(p:PurchaseRecord, direction:1|-1) {
  const store=readStore(), name=p.productName.trim().toLocaleLowerCase('fa')
  const item=store.inventory.find(i=>i.name.trim().toLocaleLowerCase('fa')===name)
- if(!item)return
+ if(!item) {
+  if(direction===1) writeStore({...store,inventory:[...store.inventory,{id:'inv-'+p.id,name:p.productName,category:p.category,quantity:p.quantity,unit:p.unit,price:p.unitPrice,min:0}]})
+  return
+ }
  let amount=p.quantity, unit=p.unit
  if(unit==='گرم'&&item.unit==='کیلوگرم')amount/=1000
  else if(unit==='کیلوگرم'&&item.unit==='گرم')amount*=1000
