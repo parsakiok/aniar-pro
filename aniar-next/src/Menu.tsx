@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { X, Coffee, ImageOff } from 'lucide-react'
+import { X, Coffee, ImageOff, Sun, Moon } from 'lucide-react'
 import { money, readStore, type MenuProduct } from './restaurantData'
 import './Restaurant.css'
 
@@ -13,6 +13,8 @@ function ProductImage({ product, detail = false }: { product: MenuProduct; detai
 export default function MenuPage() {
  const [products] = useState<MenuProduct[]>(readStore().products)
  const [category, setCategory] = useState('همه')
+ const [theme, setTheme] = useState<'dark'|'light'>(() => (localStorage.getItem('aniyar.menu.theme') as 'dark'|'light') || (localStorage.getItem('aniyar.theme') as 'dark'|'light') || 'dark')
+ useEffect(() => { localStorage.setItem('aniyar.menu.theme', theme); document.documentElement.dataset.menuTheme = theme }, [theme])
  const [selected, setSelected] = useState<MenuProduct | null>(null)
  const categories = ['همه', ...Array.from(new Set(products.map(p => p.category)))]
  const visible = useMemo(
@@ -31,6 +33,7 @@ export default function MenuPage() {
 
  return <main className="public-menu">
   <header className="menu-hero">
+   <button className="menu-theme-toggle" onClick={() => setTheme(current => current === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? 'فعال‌کردن تم روشن' : 'فعال‌کردن تم تیره'} title={theme === 'dark' ? 'تم روشن' : 'تم تیره'}>{theme === 'dark' ? <Sun size={18}/> : <Moon size={18}/>}<span>{theme === 'dark' ? 'روشن' : 'تیره'}</span></button>
    <div className="menu-brand"><Coffee/><span>ANIYAR</span></div>
    <p>طعم لحظه‌های خوب</p>
    <h1>منوی کافه انیار</h1>
