@@ -273,3 +273,7 @@ html[data-menu-theme="light"] .menu-detail-copy p { color:#68796c; }
 html[data-menu-theme="light"] .menu-detail-close { background:#f0f4f0; color:#405448; }
 html[data-menu-theme="light"] .empty-orders { color:#68796c; }
 @media(max-width:600px) { .menu-theme-toggle { top:12px; left:12px; padding:8px 10px; } }
+
+
+.menu-brand{min-height:84px;display:flex;align-items:center;justify-content:center}
+.menu-brand img{display:block;width:min(240px,65vw);height:84px;object-fit:contain}
