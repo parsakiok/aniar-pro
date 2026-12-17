@@ -26,7 +26,7 @@ export default function App(){
  const isPublicMenu=location.pathname.replace(/\/$/,'').endsWith('/menu')||new URLSearchParams(location.search).get('view')==='menu'
  const [activePage,setActivePage]=useState('داشبورد'),[sidebarOpen,setSidebarOpen]=useState(false),[logo,setLogo]=useState(localStorage.getItem('aniyar.logo')||''),[theme,setTheme]=useState<'dark'|'light'>(()=>(localStorage.getItem('aniyar.theme') as 'dark'|'light')||'dark')
  useEffect(()=>{const refresh=()=>setLogo(localStorage.getItem('aniyar.logo')||'');window.addEventListener('aniyar-logo-updated',refresh);return()=>window.removeEventListener('aniyar-logo-updated',refresh)},[])
- useEffect(()=>{localStorage.setItem('aniyar.theme',theme)},[theme])
+ useEffect(()=>{localStorage.setItem('aniyar.theme',theme);document.documentElement.dataset.theme=theme},[theme])
  if(isPublicMenu)return <MenuPage/>
  const menuUrl=location.origin+location.pathname+'?view=menu'
  const today=new Intl.DateTimeFormat('fa-IR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date())
