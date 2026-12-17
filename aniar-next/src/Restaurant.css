@@ -248,3 +248,28 @@ html[data-theme="light"] .app-shell, html[data-theme="light"] .main-area { backg
 .app-shell[data-theme="light"] .qr-url code { color:#197447; }
 .app-shell[data-theme="light"] .empty-orders { color:#69776d; }
 @media (min-width:701px) { .app-shell[data-theme="light"] { min-height:100vh; background:#f3f5f2; } .app-shell[data-theme="light"] .main-area { min-height:100vh; } }
+
+
+/* Public menu theme switch */
+.menu-hero { position:relative; }
+.menu-theme-toggle { position:absolute; top:18px; left:18px; display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:9px 13px; border:1px solid #49634e; border-radius:9px; background:#17251b; color:#cdebd4; font:inherit; font-size:12px; cursor:pointer; }
+html[data-menu-theme="light"] .public-menu { background:#f4f6f2; color:#1d2921; }
+html[data-menu-theme="light"] .menu-hero { background:radial-gradient(ellipse at top,#e2f0e4 0%,#f3f7f2 58%,#f4f6f2 100%); border-bottom-color:#dbe5dc; }
+html[data-menu-theme="light"] .menu-brand { color:#247748; }
+html[data-menu-theme="light"] .menu-hero>p,
+html[data-menu-theme="light"] .menu-hero>span { color:#68796c; }
+html[data-menu-theme="light"] .menu-hero h1 { color:#1d2921; }
+html[data-menu-theme="light"] .menu-theme-toggle { background:#fff; border-color:#d5e1d7; color:#315d3d; }
+html[data-menu-theme="light"] .menu-categories button { background:#fff; border-color:#d8e2d9; color:#526358; }
+html[data-menu-theme="light"] .menu-categories button.selected { background:#e2f1e5; border-color:#b9d8c0; color:#1c6b3d; }
+html[data-menu-theme="light"] .menu-product { background:#fff; border-color:#dce5dc; box-shadow:0 3px 12px rgba(27,55,33,.05); }
+html[data-menu-theme="light"] .menu-product-info h3 { color:#1d2921; }
+html[data-menu-theme="light"] .menu-product-info p { color:#68796c; }
+html[data-menu-theme="light"] .menu-product-placeholder { background:#edf2ed; color:#87968a; }
+html[data-menu-theme="light"] .menu-detail-hint { color:#68796c; }
+html[data-menu-theme="light"] .menu-detail-backdrop { background:rgba(20,32,23,.42); }
+html[data-menu-theme="light"] .menu-detail-sheet { background:#fff; color:#1d2921; border-color:#dce5dc; }
+html[data-menu-theme="light"] .menu-detail-copy p { color:#68796c; }
+html[data-menu-theme="light"] .menu-detail-close { background:#f0f4f0; color:#405448; }
+html[data-menu-theme="light"] .empty-orders { color:#68796c; }
+@media(max-width:600px) { .menu-theme-toggle { top:12px; left:12px; padding:8px 10px; } }
