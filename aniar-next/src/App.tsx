@@ -1,5 +1,5 @@
-import { ChefHat, useEffect, useState } from 'react'
-import { LayoutDashboard, Package, ShoppingCart, Wallet, Users, ChartNoAxesCombined, FileText, Settings, Menu, X, ClipboardList, MonitorSmartphone, CalendarDays, ArrowUpRight, CircleHelp, ImagePlus, Sun, Moon } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ChefHat, LayoutDashboard, Package, ShoppingCart, Wallet, Users, ChartNoAxesCombined, FileText, Settings, Menu, X, ClipboardList, MonitorSmartphone, CalendarDays, ArrowUpRight, CircleHelp, ImagePlus, Sun, Moon } from 'lucide-react'
 import Inventory from './Inventory'
 import Recipes from './Recipes'
 import MenuPage from './Menu'
