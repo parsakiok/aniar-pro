@@ -161,7 +161,7 @@ export default function Inventory() {
                         کمبود
                       </span>
                     ) : (
-                      <span className="inventory-status-ok">مناسب</span>
+                      <span className="inventory-status-ok">موجودی مناسب · {quantityFormat(item.quantity)} {item.unit}</span>
                     )}
                   </td>
                   <td>
