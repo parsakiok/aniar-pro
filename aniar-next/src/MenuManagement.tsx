@@ -80,7 +80,8 @@ export default function MenuManagement() {
    category: form.category.trim(),
    price,
    image: form.image,
-   available: form.available,\n   recipe: editingId ? products.find(item => item.id === editingId)?.recipe ?? [] : []
+   available: form.available,
+   recipe: editingId ? products.find(item => item.id === editingId)?.recipe ?? [] : []
   }
   persist(editingId ? products.map(item => item.id === editingId ? product : item) : [product, ...products])
   setNotice(editingId ? 'محصول ویرایش شد.' : 'محصول جدید اضافه شد.')
