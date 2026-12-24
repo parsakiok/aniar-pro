@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Search, Plus, Minus, ShoppingCart, CheckCircle2 } from 'lucide-react'
 import { createOrder, money, readStore, type OrderItem } from './restaurantData'
+import { readCustomers, upsertCustomer } from './customerData'
 import './Restaurant.css'
 
 export default function POS() {
@@ -11,19 +12,27 @@ export default function POS() {
  const [table, setTable] = useState('')
  const [customer, setCustomer] = useState('')
  const [customerPhone, setCustomerPhone] = useState('')
+ const [customerRecords,setCustomerRecords] = useState(readCustomers())
+ const [customerNotice,setCustomerNotice] = useState('')
  const [done, setDone] = useState<{code:string;paid:boolean}|null>(null)
  const categories = ['همه', ...Array.from(new Set(products.map(p => p.category)))]
  const shown = useMemo(() => products.filter(p => p.available && (category === 'همه' || p.category === category) && p.name.includes(query)), [products, category, query])
+ const suggestions = customer.trim().length ? customerRecords.filter(c=>c.name.toLocaleLowerCase('fa').includes(customer.trim().toLocaleLowerCase('fa'))).slice(0,6) : []
  const items: OrderItem[] = products.filter(p => cart[p.id] > 0).map(p => ({productId:p.id, name:p.name, price:p.price, quantity:cart[p.id]}))
  const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
+ const chooseCustomer=(record:{name:string;phone:string})=>{setCustomer(record.name);setCustomerPhone(record.phone);setCustomerNotice('اطلاعات مشتری از پرونده قبلی تکمیل شد.')}
  const submit = (paid:boolean) => {
   if (!items.length) return
-  const order = createOrder(items, 'staff', table.trim() || 'حضوری', customer.trim() || 'مشتری حضوری', paid, customerPhone.trim())
-  setDone({code:order.code, paid:order.paid})
-  setCart({})
-  setTable('')
-  setCustomer('')
-  setCustomerPhone('')
+  try {
+   if(customer.trim()&&customerPhone.trim()){
+    const result=upsertCustomer(customer,customerPhone)
+    setCustomerNotice(result.created?'پرونده مشتری ایجاد شد.':'مشتری قبلاً ثبت شده بود؛ همان پرونده به‌روزرسانی شد.')
+    setCustomerRecords(readCustomers())
+   }
+   const order = createOrder(items, 'staff', table.trim() || 'حضوری', customer.trim() || 'مشتری حضوری', paid, customerPhone.trim())
+   setDone({code:order.code, paid:order.paid})
+   setCart({});setTable('');setCustomer('');setCustomerPhone('')
+  } catch(error){setCustomerNotice(error instanceof Error?error.message:'ثبت مشتری انجام نشد.')}
  }
  return <div className="restaurant-page">
   <div className="restaurant-heading"><div><span className="eyebrow">فروش سریع</span><h1>صندوق و ثبت سفارش</h1><p>پرداخت سفارش یا ثبت آن برای تسویه از مرکز سفارش‌ها</p></div><span className="local-note">حالت آزمایشی محلی</span></div>
@@ -35,8 +44,10 @@ export default function POS() {
    </section>
    <aside className="pos-ticket"><h2><ShoppingCart/> سفارش جاری</h2>
     <label>شماره میز / نوع سفارش</label><input value={table} onChange={e=>setTable(e.target.value)} placeholder="مثلاً ۴ یا بیرون‌بر"/>
-    <label>نام و نام خانوادگی مشتری</label><input value={customer} onChange={e=>setCustomer(e.target.value)} placeholder="مثلاً عباس نامی"/>
-    <label>شماره موبایل <span className="optional-label">برای پرونده و باشگاه مشتریان</span></label><input type="tel" inputMode="tel" value={customerPhone} onChange={e=>setCustomerPhone(e.target.value)} placeholder="09xxxxxxxxx"/>
+    <label>نام و نام خانوادگی مشتری</label><input value={customer} onChange={e=>{setCustomer(e.target.value);setCustomerNotice('')}} placeholder="برای جستجو نام مشتری را تایپ کن"/>
+    {suggestions.length>0&&<div className="customer-suggestions">{suggestions.map(c=><button type="button" key={c.id} onClick={()=>chooseCustomer(c)}><b>{c.name}</b><small>{c.phone}</small></button>)}</div>}
+    <label>شماره موبایل <span className="optional-label">برای پرونده و باشگاه مشتریان</span></label><input type="tel" inputMode="tel" value={customerPhone} onChange={e=>{setCustomerPhone(e.target.value);setCustomerNotice('')}} placeholder="09xxxxxxxxx"/>
+    {customerNotice&&<small className="customer-inline-notice">{customerNotice}</small>}
     <div className="ticket-lines">{items.map(i=><div className="ticket-line" key={i.productId}><div><b>{i.name}</b><small>{money(i.price)}</small></div><div className="qty-control"><button aria-label="کم کردن تعداد" onClick={()=>setCart(v=>({...v,[i.productId]:Math.max(0,v[i.productId]-1)}))}><Minus size={14}/></button><strong>{i.quantity}</strong><button aria-label="افزایش تعداد" onClick={()=>setCart(v=>({...v,[i.productId]:v[i.productId]+1}))}><Plus size={14}/></button></div></div>)}</div>
     <div className="ticket-total"><span>جمع کل</span><b>{money(total)}</b></div>
     <div className="pos-submit-actions"><button className="pos-register-button" disabled={!items.length} onClick={()=>submit(false)}>ثبت سفارش</button><button className="pos-pay-button" disabled={!items.length} onClick={()=>submit(true)}>پرداخت</button></div>
