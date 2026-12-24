@@ -16,6 +16,8 @@ export default function MenuPage() {
  const [theme, setTheme] = useState<'dark'|'light'>(() => (localStorage.getItem('aniyar.menu.theme') as 'dark'|'light') || (localStorage.getItem('aniyar.theme') as 'dark'|'light') || 'dark')
  useEffect(() => { localStorage.setItem('aniyar.menu.theme', theme); document.documentElement.dataset.menuTheme = theme }, [theme])
  const [selected, setSelected] = useState<MenuProduct | null>(null)
+ const [accent,setAccent]=useState<'green'|'red'>(()=>(localStorage.getItem('aniyar.menu.accent') as 'green'|'red')||'green')
+ useEffect(()=>{localStorage.setItem('aniyar.menu.accent',accent);document.documentElement.dataset.menuAccent=accent},[accent])
  const categories = ['همه', ...Array.from(new Set(products.map(p => p.category)))]
  const visible = useMemo(
   () => products.filter(p => p.available && (category === 'همه' || p.category === category)),
