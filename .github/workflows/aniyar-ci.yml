@@ -1,0 +1,35 @@
+name: Aniyar CI
+
+on:
+  push:
+    branches:
+      - feature/restaurant-orders-qr
+  pull_request:
+    branches:
+      - feature/restaurant-orders-qr
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: aniar-next/package-lock.json
+      - name: Install dependencies
+        working-directory: aniar-next
+        run: npm ci
+      - name: TypeScript and production build
+        working-directory: aniar-next
+        run: npm run build
+      - name: ESLint
+        working-directory: aniar-next
+        run: npm run lint

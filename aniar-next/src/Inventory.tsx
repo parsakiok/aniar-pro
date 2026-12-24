@@ -1,34 +1,22 @@
-import { useState } from 'react'
-import { Plus, Search, Pencil, Trash2, AlertTriangle, Boxes } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { readStore, writeStore, type InventoryItem } from './restaurantData'
+import { Plus, Search, Pencil, Trash2, AlertTriangle } from 'lucide-react'
 
-type Item = {
-  id: number
-  name: string
-  category: string
-  quantity: number
-  unit: string
-  price: number
-  min: number
-}
-
-const initialItems: Item[] = [
-  { id: 1, name: 'قهوه اسپرسو', category: 'قهوه', quantity: 4.5, unit: 'کیلوگرم', price: 850000, min: 2 },
-  { id: 2, name: 'شیر پرچرب', category: 'لبنیات', quantity: 12, unit: 'لیتر', price: 85000, min: 5 },
-  { id: 3, name: 'شکر', category: 'مواد اولیه', quantity: 3, unit: 'کیلوگرم', price: 65000, min: 2 },
-  { id: 4, name: 'سیروپ کارامل', category: 'سیروپ', quantity: 2, unit: 'عدد', price: 220000, min: 3 },
-  { id: 5, name: 'لیوان بیرون‌بر', category: 'ملزومات', quantity: 150, unit: 'عدد', price: 2500, min: 50 },
-  { id: 6, name: 'خامه', category: 'لبنیات', quantity: 1.5, unit: 'لیتر', price: 180000, min: 1 },
-]
+type Item = InventoryItem
 
 const money = (value: number) => new Intl.NumberFormat('fa-IR').format(value)
 const quantityFormat = (value: number) =>
   new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 2 }).format(value)
 
 export default function Inventory() {
-  const [items, setItems] = useState<Item[]>(initialItems)
+  const [items, setItems] = useState<Item[]>(readStore().inventory)
+  useEffect(() => { const refresh=()=>setItems(readStore().inventory); window.addEventListener('aniyar-store-updated',refresh); window.addEventListener('storage',refresh); return()=>{window.removeEventListener('aniyar-store-updated',refresh);window.removeEventListener('storage',refresh)} }, [])
   const [search, setSearch] = useState('')
   const [modal, setModal] = useState(false)
   const [editing, setEditing] = useState<Item | null>(null)
+  const [useItemId,setUseItemId]=useState('')
+  const [useAmount,setUseAmount]=useState('')
+  const [useNotice,setUseNotice]=useState('')
 
   const [form, setForm] = useState({
     name: '',
@@ -41,6 +29,7 @@ export default function Inventory() {
 
   const totalValue = items.reduce((sum, item) => sum + item.quantity * item.price, 0)
   const lowStock = items.filter(item => item.quantity <= item.min).length
+  const registerUsage=()=>{const item=items.find(x=>x.id===useItemId),amount=Number(useAmount);if(!item||!Number.isFinite(amount)||amount<=0)return;const amountInItemUnit=item.unit==='کیلوگرم'||item.unit==='لیتر'?amount/1000:amount;const next=items.map(x=>x.id===item.id?{...x,quantity:Math.max(0,x.quantity-amountInItemUnit)}:x);writeStore({...readStore(),inventory:next});setItems(next);setUseAmount('');setUseNotice('مصرف ثبت شد و از موجودی کم شد.')}
 
   const filtered = items.filter(item =>
     `${item.name} ${item.category}`.includes(search.trim())
@@ -76,7 +65,7 @@ export default function Inventory() {
     e.preventDefault()
 
     const item: Item = {
-      id: editing?.id ?? Date.now(),
+      id: editing?.id ?? `inv-${Date.now()}`,
       name: form.name.trim(),
       category: form.category.trim() || 'مواد اولیه',
       quantity: Number(form.quantity),
@@ -86,17 +75,17 @@ export default function Inventory() {
     }
 
     if (editing) {
-      setItems(prev => prev.map(x => x.id === editing.id ? item : x))
+      { const store=readStore(); const next=store.inventory.map(x=>x.id===editing.id?item:x); writeStore({...store,inventory:next}); setItems(next) }
     } else {
-      setItems(prev => [...prev, item])
+      { const store=readStore(); const next=[...store.inventory,item]; writeStore({...store,inventory:next}); setItems(next) }
     }
 
     setModal(false)
   }
 
-  const remove = (id: number) => {
+  const remove = (id: string) => {
     if (confirm('آیا از حذف این کالا مطمئن هستید؟')) {
-      setItems(prev => prev.filter(item => item.id !== id))
+      { const store=readStore(); const next=store.inventory.filter(item=>item.id!==id); writeStore({...store,inventory:next}); setItems(next) }
     }
   }
 
@@ -133,7 +122,7 @@ export default function Inventory() {
         </div>
       </div>
 
-      <div className="inventory-table-card">
+      <div className="inventory-table-card" style={{marginBottom:18}}><div className="inventory-table-header"><h3>ثبت مصرف دستی</h3><span className="local-note">مثلاً ۲۰۰ گرم شکر</span></div><div className="purchase-fields"><label>ماده اولیه<select value={useItemId} onChange={e=>{setUseItemId(e.target.value);setUseNotice('')}}><option value="">انتخاب از انبار</option>{items.map(item=><option key={item.id} value={item.id}>{item.name} · {quantityFormat(item.quantity)} {item.unit}</option>)}</select></label><label>مقدار مصرف<input type="number" min="0" step="any" value={useAmount} onChange={e=>setUseAmount(e.target.value)} placeholder="مثلاً ۲۰۰"/></label><div style={{display:"flex",alignItems:"end",gap:8}}><button className="solid-action" type="button" onClick={registerUsage} disabled={!useItemId||Number(useAmount)<=0}>ثبت مصرف</button></div></div>{useNotice&&<p className="editor-notice">{useNotice}</p>}</div><div className="inventory-table-card">
         <div className="inventory-table-header">
           <h3>لیست کالاها</h3>
 
@@ -171,12 +160,9 @@ export default function Inventory() {
                   <td>{money(item.quantity * item.price)} تومان</td>
                   <td>
                     {item.quantity <= item.min ? (
-                      <span className="inventory-status-low">
-                        <AlertTriangle size={14} />
-                        کمبود
-                      </span>
+                      <span className="inventory-status-low"><AlertTriangle size={14}/>{quantityFormat(item.quantity)} {item.unit} باقی‌مانده · نیاز به تأمین</span>
                     ) : (
-                      <span className="inventory-status-ok">مناسب</span>
+                      <span className="inventory-status-ok">موجودی مناسب · {quantityFormat(item.quantity)} {item.unit}</span>
                     )}
                   </td>
                   <td>

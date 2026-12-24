@@ -1,0 +1,19 @@
+import { useEffect, useState } from 'react'
+import { Moon, Sun, ImagePlus, Users, Trash2, Plus } from 'lucide-react'
+import './Restaurant.css'
+type Staff={id:string;name:string;role:'manager'|'staff'}
+const STAFF_KEY='aniyar.staff.local'
+export default function SettingsPage(){
+ const [theme,setTheme]=useState<'dark'|'light'>(()=>(localStorage.getItem('aniyar.theme') as 'dark'|'light')||'dark')
+ const [logo,setLogo]=useState(localStorage.getItem('aniyar.logo')||'')
+ const [staff,setStaff]=useState<Staff[]>(()=>{try{return JSON.parse(localStorage.getItem(STAFF_KEY)||'[]')}catch{return []}})
+ const [name,setName]=useState(''),[role,setRole]=useState<'manager'|'staff'>('staff')
+ useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem('aniyar.theme',theme)},[theme])
+ const saveStaff=(list:Staff[])=>{setStaff(list);localStorage.setItem(STAFF_KEY,JSON.stringify(list))}
+ const uploadLogo=(file?:File)=>{if(!file)return;const reader=new FileReader();reader.onload=()=>{const value=String(reader.result||'');setLogo(value);localStorage.setItem('aniyar.logo',value);window.dispatchEvent(new Event('aniyar-logo-updated'))};reader.readAsDataURL(file)}
+ return <div className="restaurant-page"><div className="restaurant-heading"><div><span className="eyebrow">شخصی‌سازی مجموعه</span><h1>تنظیمات</h1><p>ظاهر پنل، لوگو و فهرست کارکنان</p></div></div>
+ <section className="settings-card"><header><Sun/><div><b>حالت نمایش</b><small>انتخاب تم روشن یا تاریک پنل</small></div></header><div className="theme-options"><button className={theme==='dark'?'selected':''} onClick={()=>setTheme('dark')}><Moon size={17}/> تم تاریک</button><button className={theme==='light'?'selected':''} onClick={()=>setTheme('light')}><Sun size={17}/> تم روشن</button></div></section>
+ <section className="settings-card"><header><ImagePlus/><div><b>لوگوی کافه</b><small>بارگذاری لوگوی دلخواه برای پنل</small></div></header><div className="logo-settings">{logo?<img src={logo} alt="لوگوی کافه"/>:<div className="logo-placeholder">لوگو انتخاب نشده</div>}<label className="order-dark-button">انتخاب لوگو<input type="file" accept="image/*" onChange={e=>uploadLogo(e.target.files?.[0])}/></label>{logo&&<button className="order-muted-button" onClick={()=>{setLogo('');localStorage.removeItem('aniyar.logo');window.dispatchEvent(new Event('aniyar-logo-updated'))}}>حذف لوگو</button>}</div></section>
+ <section className="settings-card"><header><Users/><div><b>مدیریت کارکنان</b><small>ثبت نام و تعیین نقش مدیر یا کارمند</small></div></header><form className="staff-add-form" onSubmit={e=>{e.preventDefault();if(!name.trim())return;saveStaff([{id:String(Date.now()),name:name.trim(),role},...staff]);setName('')}}><input required value={name} onChange={e=>setName(e.target.value)} placeholder="نام کارمند"/><select value={role} onChange={e=>setRole(e.target.value as 'manager'|'staff')}><option value="staff">کارمند</option><option value="manager">مدیر</option></select><button className="order-dark-button" type="submit"><Plus size={15}/> افزودن</button></form><div className="staff-list">{staff.map(person=><div key={person.id}><span>{person.name}</span><small>{person.role==='manager'?'مدیر':'کارمند'}</small><button onClick={()=>saveStaff(staff.filter(s=>s.id!==person.id))} aria-label="حذف کارمند"><Trash2 size={15}/></button></div>)}{staff.length===0&&<small>هنوز کارمندی ثبت نشده است.</small>}</div><p className="settings-warning">توجه: این فهرست فعلاً روی همین مرورگر ذخیره می‌شود و ورود/سطح دسترسی امنیتی را اعمال نمی‌کند. فعال‌سازی دسترسی واقعی کارکنان را پس از راه‌اندازی احراز هویت انجام می‌دهیم.</p></section>
+ </div>
+}
