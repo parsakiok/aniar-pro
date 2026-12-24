@@ -1,7 +1,7 @@
 export type MenuProduct = { id: string; name: string; description: string; category: string; price: number; image: string; available: boolean }
 export type OrderStatus = 'new' | 'preparing' | 'ready' | 'served' | 'cancelled'
 export type OrderItem = { productId: string; name: string; price: number; quantity: number }
-export type CafeOrder = { id: string; code: string; source: 'qr' | 'staff'; table: string; customer: string; customerPhone?: string; items: OrderItem[]; total: number; status: OrderStatus; createdAt: string; paid: boolean }
+export type CafeOrder = { id: string; code: string; source: 'qr' | 'staff'; table: string; customer: string; customerPhone?: string; items: OrderItem[]; total: number; subtotal?: number; discountType?: 'percent'|'amount'; discountValue?: number; discountAmount?: number; taxRate?: number; taxAmount?: number; status: OrderStatus; createdAt: string; paid: boolean }
 export type PurchaseUnitType = 'weight' | 'count'
 export type PurchaseRecord = { id:string; invoiceCode:string; productName:string; category:string; unitType:PurchaseUnitType; unit:string; quantity:number; unitPrice:number; subtotal:number; discountType:'percent'|'amount'; discountValue:number; discountAmount:number; paidTotal:number; supplier:string; date:string; createdAt:string }
 const KEY = 'aniyar.restaurant.v1'
