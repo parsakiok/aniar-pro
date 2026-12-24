@@ -390,3 +390,10 @@ html[data-theme="light"] .customer-suggestions button{background:#f2f7f2;color:#
 html[data-theme="light"] .customer-suggestions small,html[data-theme="light"] .customer-inline-notice{color:#55745d}
 html[data-theme="light"] .crm-settings-grid label,html[data-theme="light"] .crm-edit-fields label{color:#526357}
 html[data-theme="light"] .crm-settings-grid input,html[data-theme="light"] .crm-edit-fields input,html[data-theme="light"] .crm-edit-fields textarea{background:#f7f9f7;border-color:#d9e1da;color:#25362a}
+
+.crm-edit-fields select{width:100%;min-width:0;padding:10px;border:1px solid #35483a;border-radius:8px;background:#0b110d;color:#e8eee9;font:inherit;font-size:12px}
+.crm-edit-fields select:focus,.crm-edit-fields input:focus{outline:1px solid #527d5b;border-color:#527d5b}
+.crm-customer{transition:background .15s,border-color .15s}
+.crm-customer.selected{border-color:#527d5b;background:rgba(55,105,66,.18)}
+@media(max-width:700px){.crm-main{grid-template-columns:1fr}.crm-profile{position:static}}
+html[data-theme="light"] .crm-edit-fields select{background:#f7f9f7;border-color:#d9e1da;color:#25362a}
