@@ -1,7 +1,7 @@
 export type MenuProduct = { id: string; name: string; description: string; category: string; price: number; image: string; available: boolean }
 export type OrderStatus = 'new' | 'preparing' | 'ready' | 'served' | 'cancelled'
 export type OrderItem = { productId: string; name: string; price: number; quantity: number }
-export type CafeOrder = { id: string; code: string; source: 'qr' | 'staff'; table: string; customer: string; items: OrderItem[]; total: number; status: OrderStatus; createdAt: string; paid: boolean }
+export type CafeOrder = { id: string; code: string; source: 'qr' | 'staff'; table: string; customer: string; customerPhone?: string; items: OrderItem[]; total: number; status: OrderStatus; createdAt: string; paid: boolean }
 export type PurchaseUnitType = 'weight' | 'count'
 export type PurchaseRecord = { id:string; invoiceCode:string; productName:string; category:string; unitType:PurchaseUnitType; unit:string; quantity:number; unitPrice:number; subtotal:number; discountType:'percent'|'amount'; discountValue:number; discountAmount:number; paidTotal:number; supplier:string; date:string; createdAt:string }
 const KEY = 'aniyar.restaurant.v1'
@@ -46,9 +46,9 @@ export function purchaseStockDelta(p:PurchaseRecord, direction:1|-1) {
  writeStore({...store,inventory:next})
 }
 export function money(value:number) { return new Intl.NumberFormat('fa-IR').format(value) + ' تومان' }
-export function createOrder(items:OrderItem[], source:'qr'|'staff', table:string, customer='مشتری', paid=false): CafeOrder {
+export function createOrder(items:OrderItem[], source:'qr'|'staff', table:string, customer='مشتری', paid=false, customerPhone=''): CafeOrder {
  if (source !== 'staff') throw new Error('ثبت سفارش فقط از طریق صندوق کارکنان مجاز است.')
  const id = `ord-${Date.now()}-${Math.random().toString(36).slice(2,6)}`
- const order:CafeOrder={id,code:String(Math.floor(1000+Math.random()*9000)),source,table,customer,items,total:items.reduce((s,x)=>s+x.price*x.quantity,0),status:'new',createdAt:new Date().toISOString(),paid}
+ const order:CafeOrder={id,code:String(Math.floor(1000+Math.random()*9000)),source,table,customer,customerPhone:customerPhone.trim(),items,total:items.reduce((s,x)=>s+x.price*x.quantity,0),status:'new',createdAt:new Date().toISOString(),paid}
  const store=readStore(); writeStore({...store,orders:[order,...store.orders]}); return order
 }
