@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Search, Users, Wallet, Star, Phone, CalendarDays, Save, Settings2 } from 'lucide-react'
 import { money, readStore, type CafeOrder } from './restaurantData'
-import { readCustomers, saveCustomers, updateCustomer, readLoyaltySettings, saveLoyaltySettings, type CustomerRecord, type LoyaltySettings } from './customerData'
+import { readCustomers, updateCustomer, upsertCustomer, readLoyaltySettings, saveLoyaltySettings, type CustomerRecord, type LoyaltySettings } from './customerData'
 import './Restaurant.css'
 
 type Profile={id:string;name:string;phone:string;orders:CafeOrder[];paidTotal:number;count:number;lastVisit:string;points:number;discountPercent:number;note:string}
@@ -35,7 +35,7 @@ export default function CRM(){
  const selected=customers.find(c=>c.id===selectedId)
  useEffect(()=>{if(selected){setEditName(selected.name);setEditPhone(selected.phone);setEditDiscount(String(selected.discountPercent));setEditNote(selected.note)}},[selectedId,records.length])
  const revenue=orders.filter(o=>o.paid&&o.status!=='cancelled').reduce((s,o)=>s+o.total,0)
- const saveProfile=()=>{if(!selected)return;try{updateCustomer(selected.id,{name:editName.trim(),phone:editPhone.trim(),discountPercent:Math.max(0,Math.min(100,Number(editDiscount)||0)),note:editNote});setRecords(readCustomers());setMessage('پروفایل مشتری ذخیره شد.')}catch(e){setMessage(e instanceof Error?e.message:'ذخیره انجام نشد.')}}
+ const saveProfile=()=>{if(!selected)return;try{let id=selected.id;if(!id.startsWith('cus-')){const created=upsertCustomer(editName.trim(),editPhone.trim());id=created.customer.id}updateCustomer(id,{name:editName.trim(),phone:editPhone.trim(),discountPercent:Math.max(0,Math.min(100,Number(editDiscount)||0)),note:editNote});setRecords(readCustomers());setSelectedId(id);setMessage('پروفایل مشتری ذخیره شد.')}catch(e){setMessage(e instanceof Error?e.message:'ذخیره انجام نشد.')}}
  const persistSettings=()=>{saveLoyaltySettings(settings);setShowSettings(false);setMessage('قوانین باشگاه ذخیره شد.')}
  return <div className="restaurant-page crm-page">
   <div className="restaurant-heading"><div><span className="eyebrow"><Users size={15}/> باشگاه مشتریان</span><h1>باشگاه مشتریان</h1><p>پرونده مشتری‌ها، وفاداری و سوابق خرید</p></div><button className="subtle-action" onClick={()=>setShowSettings(v=>!v)}><Settings2 size={16}/> تنظیمات وفاداری</button></div>
