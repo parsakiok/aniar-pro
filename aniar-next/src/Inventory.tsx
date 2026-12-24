@@ -14,6 +14,9 @@ export default function Inventory() {
   const [search, setSearch] = useState('')
   const [modal, setModal] = useState(false)
   const [editing, setEditing] = useState<Item | null>(null)
+  const [useItemId,setUseItemId]=useState('')
+  const [useAmount,setUseAmount]=useState('')
+  const [useNotice,setUseNotice]=useState('')
 
   const [form, setForm] = useState({
     name: '',
@@ -26,6 +29,7 @@ export default function Inventory() {
 
   const totalValue = items.reduce((sum, item) => sum + item.quantity * item.price, 0)
   const lowStock = items.filter(item => item.quantity <= item.min).length
+  const registerUsage=()=>{const item=items.find(x=>x.id===useItemId),amount=Number(useAmount);if(!item||!Number.isFinite(amount)||amount<=0)return;const amountInItemUnit=item.unit==='کیلوگرم'||item.unit==='لیتر'?amount/1000:amount;const next=items.map(x=>x.id===item.id?{...x,quantity:Math.max(0,x.quantity-amountInItemUnit)}:x);writeStore({...readStore(),inventory:next});setItems(next);setUseAmount('');setUseNotice('مصرف ثبت شد و از موجودی کم شد.')}
 
   const filtered = items.filter(item =>
     `${item.name} ${item.category}`.includes(search.trim())
@@ -118,7 +122,7 @@ export default function Inventory() {
         </div>
       </div>
 
-      <div className="inventory-table-card">
+      <div className="inventory-table-card" style={{marginBottom:18}}><div className="inventory-table-header"><h3>ثبت مصرف دستی</h3><span className="local-note">مثلاً ۲۰۰ گرم شکر</span></div><div className="purchase-fields"><label>ماده اولیه<select value={useItemId} onChange={e=>{setUseItemId(e.target.value);setUseNotice('')}}><option value="">انتخاب از انبار</option>{items.map(item=><option key={item.id} value={item.id}>{item.name} · {quantityFormat(item.quantity)} {item.unit}</option>)}</select></label><label>مقدار مصرف<input type="number" min="0" step="any" value={useAmount} onChange={e=>setUseAmount(e.target.value)} placeholder="مثلاً ۲۰۰"/></label><div style={{display:"flex",alignItems:"end",gap:8}}><button className="solid-action" type="button" onClick={registerUsage} disabled={!useItemId||Number(useAmount)<=0}>ثبت مصرف</button></div></div>{useNotice&&<p className="editor-notice">{useNotice}</p>}</div><div className="inventory-table-card">
         <div className="inventory-table-header">
           <h3>لیست کالاها</h3>
 
