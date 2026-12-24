@@ -10,7 +10,8 @@ export default function Purchases(){
  const [period,setPeriod]=useState('all')
  const today=new Date()
  const matchesPeriod=(date:string)=>{const d=new Date(date+'T12:00:00'),start=new Date(today.getFullYear(),today.getMonth(),today.getDate());if(period==='today')return d.toDateString()===start.toDateString();if(period==='yesterday'){start.setDate(start.getDate()-1);return d.toDateString()===start.toDateString()}if(period==='week'){const day=(start.getDay()+6)%7;start.setDate(start.getDate()-day);return d>=start}if(period==='month')return d.getMonth()===today.getMonth()&&d.getFullYear()===today.getFullYear();if(period==='year')return d.getFullYear()===today.getFullYear();if(period.startsWith('jy-'))return new Intl.DateTimeFormat('en-u-ca-persian-nu-latn',{year:'numeric'}).format(d)===period.slice(3);return true}
- const currentPersianYear=Number(new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric'}).format(today).replace(/[^0-9۰-۹]/g,'' ).replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))))\n const visibleRecords=records.filter(r=>matchesPeriod(r.date))
+ const currentPersianYear=Number(new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric'}).format(today).replace(/[^0-9۰-۹]/g,'' ).replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))))
+ const visibleRecords=records.filter(r=>matchesPeriod(r.date))
  const visibleTotal=visibleRecords.reduce((sum,r)=>sum+r.paidTotal,0)
  const [editingId,setEditingId]=useState<string|null>(null)
  const subtotal=Number(form.quantity||0)*Number(form.unitPrice||0)
