@@ -4,7 +4,8 @@ import { money, readStore, type CafeOrder } from './restaurantData'
 import { readCustomers, updateCustomer, upsertCustomer, readLoyaltySettings, saveLoyaltySettings, type CustomerRecord, type LoyaltySettings } from './customerData'
 import './Restaurant.css'
 
-const PAGE_NOW = Date.now()\ntype Profile={id:string;name:string;phone:string;orders:CafeOrder[];paidTotal:number;count:number;lastVisit:string;points:number;discountPercent:number;note:string;tier?:'bronze'|'silver'|'gold'|'vip';pointsAdjustment:number}
+const PAGE_NOW = Date.now()
+type Profile={id:string;name:string;phone:string;orders:CafeOrder[];paidTotal:number;count:number;lastVisit:string;points:number;discountPercent:number;note:string;tier?:'bronze'|'silver'|'gold'|'vip';pointsAdjustment:number}
 const normalize=(v:string)=>v.replace(/[\u200c\s()-]/g,'').trim()
 export default function CRM(){
  const [orders,setOrders]=useState<CafeOrder[]>(readStore().orders)
