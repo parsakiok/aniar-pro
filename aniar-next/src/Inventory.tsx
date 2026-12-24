@@ -156,10 +156,7 @@ export default function Inventory() {
                   <td>{money(item.quantity * item.price)} تومان</td>
                   <td>
                     {item.quantity <= item.min ? (
-                      <span className="inventory-status-low">
-                        <AlertTriangle size={14} />
-                        کمبود
-                      </span>
+                      <span className="inventory-status-low"><AlertTriangle size={14}/>{quantityFormat(item.quantity)} {item.unit} باقی‌مانده · نیاز به تأمین</span>
                     ) : (
                       <span className="inventory-status-ok">موجودی مناسب · {quantityFormat(item.quantity)} {item.unit}</span>
                     )}
